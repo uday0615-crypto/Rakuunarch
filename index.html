@@ -1,0 +1,5671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="RakuunArch — AI-powered architecture, BIM modeling, 3D visualization, VR and digital project management in Bangladesh.">
+
+<meta name="keywords"
+content="RakuunArch, architecture Bangladesh, architectural design, BIM, 3D visualization, VR architecture, AI architecture, Dhaka architect">
+
+<meta name="author" content="RakuunArch">
+
+<meta name="theme-color" content="#07111f">
+
+<meta property="og:title"
+content="RakuunArch | Design Smarter. Build Better.">
+
+<meta property="og:description"
+content="AI-powered architecture, BIM, 3D visualization and digital project planning.">
+
+<meta property="og:type" content="website">
+
+<title>RakuunArch | AI-Powered Digital Architecture</title>
+
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+    --dark: #07111f;
+    --dark-2: #0b1929;
+    --dark-3: #10253a;
+
+    --cyan: #55dcff;
+    --cyan-dark: #119bc2;
+
+    --white: #ffffff;
+    --text: #111827;
+    --muted: #667085;
+
+    --light: #f5f8fb;
+    --light-2: #edf3f7;
+
+    --border: #e3e9ef;
+
+    --success: #19b979;
+
+    --shadow:
+        0 20px 60px rgba(7,17,31,.08);
+
+    --radius: 16px;
+
+    --transition: .3s ease;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: var(--light);
+    color: var(--text);
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 100px 0;
+}
+
+
+/* =========================================================
+   UTILITIES
+========================================================= */
+
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.gradient-text {
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            #9beaff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 76px;
+
+    z-index: 999;
+
+    color: white;
+
+    transition:
+        background .3s,
+        box-shadow .3s,
+        backdrop-filter .3s;
+}
+
+.navbar.scrolled {
+    background:
+        rgba(5,14,26,.94);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 8px 35px rgba(0,0,0,.18);
+}
+
+.nav-container {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+
+    letter-spacing: -1.2px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 27px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    color: #d5e0eb;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.nav-cta {
+    background: var(--cyan);
+    color: #06111e !important;
+
+    padding: 11px 18px;
+
+    border-radius: 7px;
+
+    font-weight: 800 !important;
+}
+
+.menu-btn {
+    display: none;
+
+    background: none;
+    border: none;
+
+    color: white;
+
+    font-size: 28px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    color: white;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(3,10,19,.97) 18%,
+            rgba(5,19,33,.82)
+        ),
+        url("https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2200&q=90")
+        center/cover;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -200px;
+    bottom: -250px;
+
+    background: var(--cyan);
+
+    opacity: .08;
+
+    border-radius: 50%;
+
+    filter: blur(30px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 780px;
+
+    padding-top: 60px;
+}
+
+.hero-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 8px 15px;
+
+    border:
+        1px solid rgba(85,220,255,.45);
+
+    background:
+        rgba(85,220,255,.08);
+
+    color: var(--cyan);
+
+    border-radius: 50px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size:
+        clamp(48px, 7vw, 82px);
+
+    line-height: 1;
+
+    letter-spacing: -4px;
+
+    margin-bottom: 26px;
+}
+
+.hero-description {
+    color: #c8d4df;
+
+    max-width: 690px;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+
+    gap: 13px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 22px;
+
+    border-radius: 8px;
+
+    font-weight: 800;
+
+    border: 1px solid transparent;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--cyan);
+    color: #06101b;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(85,220,255,.22);
+}
+
+.btn-secondary {
+    border-color: #607184;
+    color: white;
+}
+
+.btn-secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.hero-trust {
+    display: flex;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+
+    margin-top: 48px;
+
+    color: #b7c4d1;
+
+    font-size: 12px;
+}
+
+.hero-trust span::before {
+    content: "✓";
+
+    color: var(--cyan);
+
+    margin-right: 7px;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.section-heading {
+    text-align: center;
+
+    max-width: 760px;
+
+    margin: 0 auto 55px;
+}
+
+.small-title {
+    color: var(--cyan-dark);
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-size:
+        clamp(32px, 4vw, 48px);
+
+    line-height: 1.1;
+
+    letter-spacing: -1.7px;
+
+    margin-bottom: 16px;
+}
+
+.section-heading p {
+    color: var(--muted);
+
+    max-width: 680px;
+
+    margin: auto;
+}
+
+
+/* =========================================================
+   INTRO STRIP
+========================================================= */
+
+.intro-strip {
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.intro-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.intro-item {
+    text-align: center;
+
+    padding: 25px;
+}
+
+.intro-icon {
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+.intro-item strong {
+    display: block;
+
+    font-size: 16px;
+
+    margin-bottom: 4px;
+}
+
+.intro-item span {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 16px;
+}
+
+.service-card {
+    background: white;
+
+    border: 1px solid var(--border);
+
+    padding: 27px 20px;
+
+    border-radius: var(--radius);
+
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--cyan);
+
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+
+    background: #e9faff;
+
+    font-size: 26px;
+
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+
+    margin-bottom: 9px;
+}
+
+.service-card p {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 19px;
+}
+
+.learn-more {
+    color: var(--cyan-dark);
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DARK DIGITAL TOOLS
+========================================================= */
+
+.dark-section {
+    background: var(--dark);
+
+    color: white;
+}
+
+.dark-section .section-heading p {
+    color: #aebccc;
+}
+
+.tool-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.tool-card {
+    background:
+        rgba(255,255,255,.035);
+
+    border:
+        1px solid #26384c;
+
+    padding: 32px;
+
+    border-radius: var(--radius);
+
+    transition: var(--transition);
+}
+
+.tool-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--cyan);
+
+    background:
+        rgba(85,220,255,.045);
+}
+
+.tool-number {
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.tool-card h3 {
+    font-size: 23px;
+
+    margin: 12px 0;
+}
+
+.tool-card p {
+    color: #aebccc;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+.tool-btn {
+    border: none;
+
+    background: var(--cyan);
+
+    color: #06101b;
+
+    padding: 11px 17px;
+
+    border-radius: 7px;
+
+    font-weight: 800;
+
+    transition: var(--transition);
+}
+
+.tool-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(85,220,255,.18);
+}
+
+
+/* =========================================================
+   AI TOOL
+========================================================= */
+
+.ai-tool {
+    display: none;
+
+    max-width: 900px;
+
+    margin: 40px auto 0;
+
+    background: #101e2e;
+
+    border:
+        1px solid #2a4055;
+
+    border-radius: var(--radius);
+
+    padding: 35px;
+}
+
+.ai-tool.active {
+    display: block;
+
+    animation: fadeUp .5s ease;
+}
+
+.ai-tool h3 {
+    font-size: 24px;
+}
+
+.ai-subtitle {
+    color: #aebccc;
+
+    margin:
+        7px 0 25px;
+}
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border:
+        1px solid #d8dee7;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: white;
+
+    color: #111827;
+}
+
+.dark-input {
+    background: #0a1624 !important;
+
+    color: white !important;
+
+    border-color:
+        #34495e !important;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(85,220,255,.1);
+}
+
+.ai-result {
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    background: #081522;
+
+    border:
+        1px solid #2f465d;
+}
+
+.loading {
+    text-align: center;
+
+    color: var(--cyan);
+
+    padding: 20px;
+}
+
+.loader {
+    width: 35px;
+    height: 35px;
+
+    border:
+        3px solid #263c50;
+
+    border-top-color:
+        var(--cyan);
+
+    border-radius: 50%;
+
+    animation:
+        spin 1s linear infinite;
+
+    margin:
+        0 auto 15px;
+}
+
+
+/* =========================================================
+   ESTIMATOR
+========================================================= */
+
+.estimator-section {
+    background: var(--light-2);
+}
+
+.estimator {
+    max-width: 700px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 38px;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.estimate-result {
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: #e9faff;
+
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.estimate-result h3 {
+    color: #0782aa;
+
+    font-size: 28px;
+
+    margin-bottom: 5px;
+}
+
+.disclaimer {
+    color: #697586;
+
+    font-size: 11px;
+
+    margin-top: 9px;
+}
+
+
+/* =========================================================
+   PORTFOLIO
+========================================================= */
+
+.filters {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 9px 16px;
+
+    border:
+        1px solid #d6dce4;
+
+    background: white;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    transition: var(--transition);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--dark);
+
+    color: white;
+
+    border-color: var(--dark);
+}
+
+.project-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.project-card {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: var(--shadow);
+}
+
+.project-image {
+    height: 245px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+.project-card:hover img {
+    transform: scale(1.07);
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-tag {
+    color: var(--cyan-dark);
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.project-info h3 {
+    margin:
+        6px 0 7px;
+
+    font-size: 19px;
+}
+
+.project-info p {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   WHY US
+========================================================= */
+
+.why-section {
+    background: white;
+}
+
+.why-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 60px;
+
+    align-items: center;
+}
+
+.why-image {
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+}
+
+.why-image img {
+    height: 550px;
+
+    object-fit: cover;
+}
+
+.why-content .small-title {
+    margin-bottom: 8px;
+}
+
+.why-content h2 {
+    font-size:
+        clamp(34px, 4vw, 48px);
+
+    line-height: 1.1;
+
+    letter-spacing: -1.8px;
+
+    margin-bottom: 20px;
+}
+
+.why-content > p {
+    color: var(--muted);
+
+    margin-bottom: 28px;
+}
+
+.feature-list {
+    display: grid;
+
+    gap: 18px;
+}
+
+.feature {
+    display: flex;
+
+    gap: 14px;
+
+    align-items: flex-start;
+}
+
+.feature-icon {
+    min-width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: #e9faff;
+
+    color: var(--cyan-dark);
+}
+
+.feature h4 {
+    margin-bottom: 3px;
+}
+
+.feature p {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   WORKFLOW
+========================================================= */
+
+.workflow {
+    max-width: 900px;
+
+    margin: auto;
+
+    position: relative;
+}
+
+.workflow::before {
+    content: "";
+
+    position: absolute;
+
+    left: 25px;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 1px;
+
+    background: #30475c;
+}
+
+.step {
+    display: flex;
+
+    gap: 30px;
+
+    margin-bottom: 42px;
+
+    position: relative;
+}
+
+.step:last-child {
+    margin-bottom: 0;
+}
+
+.step-number {
+    min-width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--cyan);
+
+    color: var(--dark);
+
+    font-weight: 900;
+
+    z-index: 2;
+}
+
+.step-content h3 {
+    margin-bottom: 6px;
+}
+
+.step-content p {
+    color: #aebccc;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.stat {
+    background: white;
+
+    padding: 32px 20px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 25px;
+
+    margin-bottom: 5px;
+}
+
+.stat h3 {
+    color: #0789b1;
+
+    font-size: 39px;
+
+    line-height: 1.1;
+}
+
+.stat p {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CUSTOMER SEGMENTS
+========================================================= */
+
+.segment-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.segment {
+    min-height: 260px;
+
+    padding: 25px;
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: end;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    background-size: cover;
+
+    background-position: center;
+
+    transition: var(--transition);
+}
+
+.segment:hover {
+    transform: translateY(-6px);
+}
+
+.segment::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 20%,
+            rgba(0,0,0,.88)
+        );
+}
+
+.segment-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+.segment h3 {
+    margin-bottom: 5px;
+}
+
+.segment p {
+    color: #d5dce4;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
+
+.testimonials {
+    background: var(--light-2);
+}
+
+.testimonial-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.testimonial {
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid var(--border);
+}
+
+.stars {
+    color: #f0b429;
+
+    margin-bottom: 12px;
+}
+
+.testimonial p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 18px;
+}
+
+.client {
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+.faq-list {
+    max-width: 850px;
+
+    margin: auto;
+}
+
+.faq {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    margin-bottom: 12px;
+
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+
+    background: white;
+
+    border: none;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    text-align: left;
+
+    font-weight: 800;
+
+    color: var(--text);
+}
+
+.faq-question span:last-child {
+    color: var(--cyan-dark);
+
+    font-size: 22px;
+}
+
+.faq-answer {
+    display: none;
+
+    padding:
+        0 20px 20px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+.faq.open .faq-answer {
+    display: block;
+}
+
+
+/* =========================================================
+   LEAD CTA
+========================================================= */
+
+.lead-section {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(4,12,22,.97),
+            rgba(5,24,38,.88)
+        ),
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+
+    color: white;
+
+    text-align: center;
+}
+
+.lead-section h2 {
+    font-size:
+        clamp(35px, 5vw, 57px);
+
+    line-height: 1.05;
+
+    margin-bottom: 16px;
+}
+
+.lead-section p {
+    color: #c5d1dc;
+
+    max-width: 670px;
+
+    margin:
+        0 auto 28px;
+}
+
+.lead-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-grid {
+    display: grid;
+
+    grid-template-columns:
+        .8fr 1.2fr;
+
+    gap: 45px;
+
+    align-items: start;
+}
+
+.contact-info h2 {
+    font-size: 36px;
+
+    line-height: 1.1;
+
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: var(--muted);
+
+    margin-bottom: 28px;
+}
+
+.contact-detail {
+    margin-bottom: 17px;
+}
+
+.contact-detail strong {
+    display: block;
+
+    margin-bottom: 2px;
+}
+
+.contact-detail span,
+.contact-detail a {
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+.contact-detail a:hover {
+    color: var(--cyan-dark);
+}
+
+.contact-form {
+    background: white;
+
+    padding: 32px;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    border:
+        1px solid var(--border);
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.submit-btn {
+    width: 100%;
+
+    border: none;
+
+    background: var(--dark);
+
+    color: white;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    font-weight: 800;
+
+    transition: var(--transition);
+}
+
+.submit-btn:hover {
+    background: #12304a;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   NEWSLETTER
+========================================================= */
+
+.newsletter {
+    background: var(--cyan);
+
+    padding: 48px 0;
+}
+
+.newsletter-content {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+.newsletter h2 {
+    font-size: 27px;
+}
+
+.newsletter p {
+    margin-top: 3px;
+}
+
+.newsletter-form {
+    display: flex;
+
+    max-width: 450px;
+
+    width: 100%;
+}
+
+.newsletter-form input {
+    flex: 1;
+
+    border: none;
+
+    padding: 14px;
+
+    outline: none;
+
+    border-radius:
+        7px 0 0 7px;
+}
+
+.newsletter-form button {
+    border: none;
+
+    background: var(--dark);
+
+    color: white;
+
+    padding:
+        0 20px;
+
+    border-radius:
+        0 7px 7px 0;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background: #040a12;
+
+    color: white;
+
+    padding:
+        60px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr 1fr;
+
+    gap: 40px;
+
+    margin-bottom: 45px;
+}
+
+.footer-brand p {
+    color: #8998a9;
+
+    margin-top: 12px;
+
+    max-width: 320px;
+
+    font-size: 14px;
+}
+
+.footer-column h4 {
+    margin-bottom: 15px;
+}
+
+.footer-column a {
+    display: block;
+
+    color: #8998a9;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+
+    transition: var(--transition);
+}
+
+.footer-column a:hover {
+    color: var(--cyan);
+}
+
+.footer-bottom {
+    border-top:
+        1px solid #1c2a38;
+
+    padding-top: 22px;
+
+    color: #718092;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+.whatsapp {
+    position: fixed;
+
+    right: 22px;
+
+    bottom: 92px;
+
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #25d366;
+
+    color: white;
+
+    font-size: 27px;
+
+    z-index: 900;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.25);
+
+    transition: var(--transition);
+}
+
+.whatsapp:hover {
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   CHATBOT
+========================================================= */
+
+.chat-button {
+    position: fixed;
+
+    right: 22px;
+
+    bottom: 22px;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: var(--cyan);
+
+    color: var(--dark);
+
+    font-size: 24px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.25);
+
+    z-index: 999;
+}
+
+.chat-window {
+    position: fixed;
+
+    right: 22px;
+
+    bottom: 90px;
+
+    width: 360px;
+
+    max-width:
+        calc(100% - 30px);
+
+    height: 480px;
+
+    background: white;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.25);
+
+    overflow: hidden;
+
+    display: none;
+
+    flex-direction: column;
+
+    z-index: 998;
+}
+
+.chat-window.open {
+    display: flex;
+
+    animation:
+        fadeUp .3s ease;
+}
+
+.chat-header {
+    background: var(--dark);
+
+    color: white;
+
+    padding: 17px;
+
+    display: flex;
+
+    justify-content: space-between;
+}
+
+.chat-header small {
+    color: var(--cyan);
+}
+
+.chat-close {
+    background: none;
+
+    color: white;
+
+    border: none;
+
+    font-size: 21px;
+}
+
+.chat-messages {
+    flex: 1;
+
+    padding: 15px;
+
+    overflow-y: auto;
+
+    background: var(--light);
+}
+
+.message {
+    max-width: 85%;
+
+    padding: 10px 13px;
+
+    margin-bottom: 10px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+.bot {
+    background: white;
+
+    border:
+        1px solid #e5e9ef;
+}
+
+.user {
+    background: var(--cyan);
+
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+
+    border-top:
+        1px solid #ddd;
+}
+
+.chat-input input {
+    flex: 1;
+
+    border: none;
+
+    padding: 14px;
+
+    outline: none;
+}
+
+.chat-input button {
+    border: none;
+
+    background: var(--dark);
+
+    color: white;
+
+    padding: 0 17px;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification {
+    position: fixed;
+
+    top: 90px;
+
+    right: 20px;
+
+    max-width: 360px;
+
+    background: var(--dark);
+
+    color: white;
+
+    padding: 15px 19px;
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 12px 35px
+        rgba(0,0,0,.25);
+
+    transform:
+        translateX(150%);
+
+    transition: .4s;
+
+    z-index: 3000;
+
+    font-size: 13px;
+}
+
+.notification.show {
+    transform:
+        translateX(0);
+}
+
+
+/* =========================================================
+   BACK TO TOP
+========================================================= */
+
+.back-top {
+    position: fixed;
+
+    right: 22px;
+
+    bottom: 165px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #ccd5df;
+
+    background: white;
+
+    color: var(--dark);
+
+    border-radius: 8px;
+
+    display: none;
+
+    place-items: center;
+
+    z-index: 800;
+}
+
+.back-top.show {
+    display: grid;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+
+}
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(30px);
+
+    transition:
+        .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1050px) {
+
+    .services-grid {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .segment-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .intro-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media(max-width:850px) {
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+
+        top: 76px;
+        left: 0;
+
+        width: 100%;
+
+        background: var(--dark);
+
+        padding: 25px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 18px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .tool-grid,
+    .project-grid,
+    .testimonial-grid,
+    .contact-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .why-image img {
+        height: 400px;
+    }
+
+    .footer-grid {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .newsletter-content {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+}
+
+
+@media(max-width:600px) {
+
+    section {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-trust {
+        flex-direction: column;
+
+        gap: 9px;
+    }
+
+    .services-grid,
+    .segment-grid,
+    .stats,
+    .intro-grid,
+    .form-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-tool,
+    .estimator,
+    .contact-form {
+        padding: 22px;
+    }
+
+    .project-image {
+        height: 220px;
+    }
+
+    .chat-window {
+        right: 15px;
+
+        bottom: 88px;
+    }
+
+    .whatsapp {
+        right: 17px;
+    }
+
+    .back-top {
+        right: 17px;
+    }
+
+    .newsletter-form {
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="navbar" id="navbar">
+
+<div class="container nav-container">
+
+<a href="#home" class="logo">
+Rakuun<span>Arch</span>
+</a>
+
+
+<ul class="nav-links" id="navLinks">
+
+<li>
+<a href="#home">Home</a>
+</li>
+
+<li>
+<a href="#services">Services</a>
+</li>
+
+<li>
+<a href="#tools">Digital Tools</a>
+</li>
+
+<li>
+<a href="#projects">Projects</a>
+</li>
+
+<li>
+<a href="#about">About</a>
+</li>
+
+<li>
+<a href="#faq">FAQ</a>
+</li>
+
+<li>
+<a href="#contact">Contact</a>
+</li>
+
+<li>
+<a href="#contact"
+class="nav-cta">
+Get a Quote
+</a>
+</li>
+
+</ul>
+
+
+<button
+class="menu-btn"
+onclick="toggleMenu()"
+aria-label="Open menu">
+
+☰
+
+</button>
+
+</div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section
+class="hero"
+id="home">
+
+<div class="container">
+
+<div class="hero-content reveal">
+
+<div class="hero-badge">
+
+AI-POWERED DIGITAL ARCHITECTURE
+
+</div>
+
+
+<h1>
+
+Design Smarter.<br>
+
+<span class="gradient-text">
+Build Better.
+</span>
+
+</h1>
+
+
+<p class="hero-description">
+
+RakuunArch combines architectural thinking
+with AI, BIM, 3D visualization and digital
+project workflows to help transform ideas
+into better-designed spaces.
+
+</p>
+
+
+<div class="hero-buttons">
+
+<a
+href="#contact"
+class="btn btn-primary">
+
+Start Your Project →
+
+</a>
+
+
+<a
+href="#projects"
+class="btn btn-secondary">
+
+Explore Our Work
+
+</a>
+
+</div>
+
+
+<div class="hero-trust">
+
+<span>AI-Assisted Design</span>
+
+<span>BIM Ready</span>
+
+<span>3D Visualization</span>
+
+<span>Digital Planning</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INTRO STRIP
+===================================================== -->
+
+<section class="intro-strip">
+
+<div class="container intro-grid">
+
+
+<div class="intro-item">
+
+<div class="intro-icon">
+🤖
+</div>
+
+<strong>
+AI-Assisted Design
+</strong>
+
+<span>
+Explore ideas faster
+</span>
+
+</div>
+
+
+<div class="intro-item">
+
+<div class="intro-icon">
+🏗️
+</div>
+
+<strong>
+BIM & 3D
+</strong>
+
+<span>
+Coordinate digitally
+</span>
+
+</div>
+
+
+<div class="intro-item">
+
+<div class="intro-icon">
+🥽
+</div>
+
+<strong>
+Immersive Visualization
+</strong>
+
+<span>
+Experience your space
+</span>
+
+</div>
+
+
+<div class="intro-item">
+
+<div class="intro-icon">
+📊
+</div>
+
+<strong>
+Digital Project Planning
+</strong>
+
+<span>
+Plan with clarity
+</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="small-title">
+Our Expertise
+</div>
+
+<h2>
+Architecture Meets Technology
+</h2>
+
+<p>
+From early concepts to digital building models,
+we help clients make better-informed architectural
+and project decisions.
+</p>
+
+</div>
+
+
+<div class="services-grid">
+
+
+<div class="service-card reveal">
+
+<div class="service-icon">
+🤖
+</div>
+
+<h3>
+AI Design
+</h3>
+
+<p>
+Use AI-assisted concept development to explore
+different architectural directions and ideas.
+</p>
+
+<a
+href="#tools"
+class="learn-more">
+
+Explore Tool →
+
+</a>
+
+</div>
+
+
+<div class="service-card reveal">
+
+<div class="service-icon">
+🏗️
+</div>
+
+<h3>
+BIM Modeling
+</h3>
+
+<p>
+Create coordinated digital building models for
+better visualization, planning and collaboration.
+</p>
+
+<a
+href="#workflow"
+class="learn-more">
+
+Our Process →
+
+</a>
+
+</div>
+
+
+<div class="service-card reveal">
+
+<div class="service-icon">
+🎨
+</div>
+
+<h3>
+3D Visualization
+</h3>
+
+<p>
+Turn architectural ideas into detailed visual
+experiences that are easier to understand.
+</p>
+
+<a
+href="#projects"
+class="learn-more">
+
+View Projects →
+
+</a>
+
+</div>
+
+
+<div class="service-card reveal">
+
+<div class="service-icon">
+🥽
+</div>
+
+<h3>
+VR Visualization
+</h3>
+
+<p>
+Explore future spaces digitally before moving
+forward with construction decisions.
+</p>
+
+<a
+href="#workflow"
+class="learn-more">
+
+Learn More →
+
+</a>
+
+</div>
+
+
+<div class="service-card reveal">
+
+<div class="service-icon">
+📊
+</div>
+
+<h3>
+Project Management
+</h3>
+
+<p>
+Organize project information, schedules and
+digital workflows for better coordination.
+</p>
+
+<a
+href="#contact"
+class="learn-more">
+
+Discuss Project →
+
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DIGITAL TOOLS
+===================================================== -->
+
+<section
+class="dark-section"
+id="tools">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="small-title">
+Digital Tools
+</div>
+
+<h2>
+Start With Your Idea
+</h2>
+
+<p>
+Use our interactive tools to understand your
+project before speaking with the RakuunArch team.
+</p>
+
+</div>
+
+
+<div class="tool-grid">
+
+
+<div class="tool-card reveal">
+
+<div class="tool-number">
+01 / AI DESIGN
+</div>
+
+<h3>
+AI Design Concept
+</h3>
+
+<p>
+Describe your building, area, floors and style.
+Generate a sample architectural direction.
+</p>
+
+<button
+class="tool-btn"
+onclick="openAITool()">
+
+Generate Concept
+
+</button>
+
+</div>
+
+
+<div class="tool-card reveal">
+
+<div class="tool-number">
+02 / ESTIMATION
+</div>
+
+<h3>
+Project Cost Estimator
+</h3>
+
+<p>
+Enter your approximate floor area and receive
+a preliminary planning estimate.
+</p>
+
+<button
+class="tool-btn"
+onclick="document.getElementById('estimator').scrollIntoView({behavior:'smooth'})">
+
+Calculate Cost
+
+</button>
+
+</div>
+
+
+<div class="tool-card reveal">
+
+<div class="tool-number">
+03 / CONSULTATION
+</div>
+
+<h3>
+Project Consultation
+</h3>
+
+<p>
+Have a real project? Send your requirements
+and start a conversation with our team.
+</p>
+
+<a
+href="#contact"
+class="tool-btn"
+style="display:inline-block;">
+
+Book Consultation
+
+</a>
+
+</div>
+
+
+</div>
+
+
+<!-- AI TOOL -->
+
+<div
+class="ai-tool"
+id="aiTool">
+
+<h3>
+🤖 AI Design Consultation
+</h3>
+
+<p class="ai-subtitle">
+This interactive tool generates a sample concept
+based on the information you provide.
+</p>
+
+
+<div class="form-grid">
+
+
+<div class="form-group">
+
+<label>
+Building Type
+</label>
+
+<select
+class="dark-input"
+id="buildingType">
+
+<option>Residential House</option>
+
+<option>Apartment</option>
+
+<option>Office</option>
+
+<option>Commercial Building</option>
+
+<option>Restaurant</option>
+
+<option>Mixed-Use Building</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Number of Floors
+</label>
+
+<input
+class="dark-input"
+type="number"
+id="floors"
+min="1"
+placeholder="Example: 5">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Approximate Area (sq ft)
+</label>
+
+<input
+class="dark-input"
+type="number"
+id="buildingArea"
+min="1"
+placeholder="Example: 2500">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Bedrooms / Offices
+</label>
+
+<input
+class="dark-input"
+type="number"
+id="rooms"
+min="1"
+placeholder="Example: 4">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Preferred Style
+</label>
+
+<select
+class="dark-input"
+id="style">
+
+<option>Modern</option>
+
+<option>Minimalist</option>
+
+<option>Luxury</option>
+
+<option>Traditional</option>
+
+<option>Contemporary</option>
+
+<option>Futuristic</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Special Requirement
+</label>
+
+<input
+class="dark-input"
+type="text"
+id="requirement"
+placeholder="Pool, rooftop, parking...">
+
+</div>
+
+
+</div>
+
+
+<button
+class="tool-btn"
+onclick="generateConcept()">
+
+Generate Concept
+
+</button>
+
+
+<div
+class="ai-result"
+id="aiResult">
+
+<div
+class="loading"
+id="loading">
+
+<div class="loader"></div>
+
+Analyzing your project requirements...
+
+</div>
+
+
+<div id="conceptResult"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     COST ESTIMATOR
+===================================================== -->
+
+<section
+class="estimator-section"
+id="estimator">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="small-title">
+Quick Estimate
+</div>
+
+<h2>
+Understand Your Project Budget
+</h2>
+
+<p>
+Get a preliminary planning estimate based on
+building type and approximate floor area.
+</p>
+
+</div>
+
+
+<div class="estimator">
+
+
+<div class="form-group">
+
+<label>
+Project Type
+</label>
+
+<select id="projectType">
+
+<option value="1200">
+Residential
+</option>
+
+<option value="1600">
+Commercial
+</option>
+
+<option value="1800">
+Office
+</option>
+
+<option value="2200">
+Large Development
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Approximate Area (sq ft)
+</label>
+
+<input
+type="number"
+id="area"
+min="1"
+placeholder="Example: 2000">
+
+</div>
+
+
+<button
+class="submit-btn"
+onclick="calculateEstimate()">
+
+Calculate Preliminary Estimate
+
+</button>
+
+
+<div
+class="estimate-result"
+id="estimateResult">
+
+<h3 id="estimateValue">
+</h3>
+
+<p>
+This is a preliminary planning estimate.
+</p>
+
+<a
+href="#contact"
+class="btn btn-primary"
+style="margin-top:13px;">
+
+Request Official Quote
+
+</a>
+
+<div class="disclaimer">
+
+Actual project costs vary according to
+design, structure, materials, location,
+site conditions and project scope.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<section id="projects">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="small-title">
+Selected Work
+</div>
+
+<h2>
+Featured Project Concepts
+</h2>
+
+<p>
+Explore examples of residential, commercial,
+office and future-oriented architectural concepts.
+</p>
+
+</div>
+
+
+<div class="filters">
+
+<button
+class="filter-btn active"
+onclick="filterProjects('all',this)">
+
+All
+
+</button>
+
+<button
+class="filter-btn"
+onclick="filterProjects('residential',this)">
+
+Residential
+
+</button>
+
+<button
+class="filter-btn"
+onclick="filterProjects('commercial',this)">
+
+Commercial
+
+</button>
+
+<button
+class="filter-btn"
+onclick="filterProjects('office',this)">
+
+Office
+
+</button>
+
+<button
+class="filter-btn"
+onclick="filterProjects('concept',this)">
+
+Concept
+
+</button>
+
+</div>
+
+
+<div class="project-grid">
+
+
+<div class="project-card project residential">
+
+<div class="project-image">
+
+<img
+src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+alt="Modern residential architecture"
+loading="lazy">
+
+</div>
+
+<div class="project-info">
+
+<div class="project-tag">
+RESIDENTIAL
+</div>
+
+<h3>
+Modern Smart Residence
+</h3>
+
+<p>
+Contemporary residential concept with
+efficient planning and modern aesthetics.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project-card project commercial">
+
+<div class="project-image">
+
+<img
+src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"
+alt="Commercial building architecture"
+loading="lazy">
+
+</div>
+
+<div class="project-info">
+
+<div class="project-tag">
+COMMERCIAL
+</div>
+
+<h3>
+Contemporary Business Center
+</h3>
+
+<p>
+Modern commercial architecture focused on
+visibility, function and user experience.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project-card project office">
+
+<div class="project-image">
+
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+alt="Modern office interior"
+loading="lazy">
+
+</div>
+
+<div class="project-info">
+
+<div class="project-tag">
+OFFICE
+</div>
+
+<h3>
+Digital Workplace
+</h3>
+
+<p>
+A flexible workplace concept designed around
+collaboration, productivity and comfort.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project-card project residential">
+
+<div class="project-image">
+
+<img
+src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85"
+alt="Luxury home architecture"
+loading="lazy">
+
+</div>
+
+<div class="project-info">
+
+<div class="project-tag">
+RESIDENTIAL
+</div>
+
+<h3>
+Future Family Home
+</h3>
+
+<p>
+A balanced residential concept combining
+natural light, privacy and contemporary living.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project-card project concept">
+
+<div class="project-image">
+
+<img
+src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85"
+alt="Architectural concept"
+loading="lazy">
+
+</div>
+
+<div class="project-info">
+
+<div class="project-tag">
+CONCEPT DESIGN
+</div>
+
+<h3>
+Future Urban Development
+</h3>
+
+<p>
+An exploration of technology-driven urban
+architecture and future development.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project-card project commercial">
+
+<div class="project-image">
+
+<img
+src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85"
+alt="Commercial office interior"
+loading="lazy">
+
+</div>
+
+<div class="project-info">
+
+<div class="project-tag">
+COMMERCIAL
+</div>
+
+<h3>
+Modern Business Environment
+</h3>
+
+<p>
+A professional environment combining
+functionality, technology and visual identity.
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHY RAKUUNARCH
+===================================================== -->
+
+<section
+class="why-section"
+id="about">
+
+<div class="container">
+
+<div class="why-grid">
+
+
+<div class="why-image reveal">
+
+<img
+src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"
+alt="Architect working on a building design"
+loading="lazy">
+
+</div>
+
+
+<div class="why-content reveal">
+
+<div class="small-title">
+Why RakuunArch
+</div>
+
+<h2>
+A More Digital Way to Approach Architecture.
+</h2>
+
+<p>
+Architecture is becoming increasingly connected
+to technology. RakuunArch is built around that
+change — combining design thinking with digital
+tools to make communication, visualization and
+planning easier.
+</p>
+
+
+<div class="feature-list">
+
+
+<div class="feature">
+
+<div class="feature-icon">
+✓
+</div>
+
+<div>
+
+<h4>
+Clearer Design Communication
+</h4>
+
+<p>
+Help clients understand design ideas through
+visuals, models and digital presentations.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+✓
+</div>
+
+<div>
+
+<h4>
+Technology-Driven Workflow
+</h4>
+
+<p>
+Use modern digital tools throughout the
+planning and design process.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+✓
+</div>
+
+<div>
+
+<h4>
+Client-Centered Decisions
+</h4>
+
+<p>
+Make project conversations easier by giving
+clients clearer information earlier.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+✓
+</div>
+
+<div>
+
+<h4>
+Built for the Future
+</h4>
+
+<p>
+A technology-first approach designed for
+the evolving architecture industry.
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WORKFLOW
+===================================================== -->
+
+<section
+class="dark-section"
+id="workflow">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div class="small-title">
+Our Process
+</div>
+
+<h2>
+From Idea to Digital Project
+</h2>
+
+<p>
+A structured workflow helps transform an early
+idea into a clearer architectural direction.
+</p>
+
+</div>
+
+
+<div class="workflow">
+
+
+<div class="step reveal">
+
+<div class="step-number">
+01
+</div>
+
+<div class="step-content">
+
+<h3>
+Understand
+</h3>
+
+<p>
+We discuss your goals, requirements, site,
+budget direction and project expectations.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="step reveal">
+
+<div class="step-number">
+02
+</div>
+
+<div class="step-content">
+
+<h3>
+Explore
+</h3>
+
+<p>
+AI-assisted concepts and architectural studies
+help explore possible design directions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="step reveal">
+
+<div class="step-number">
+03
+</div>
+
+<div class="step-content">
+
+<h3>
+Visualize
+</h3>
+
+<p>
+3D visualization and digital models help
+communicate the proposed design clearly.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="step reveal">
+
+<div class="step-number">
+04
+</div>
+
+<div class="step-content">
+
+<h3>
+Coordinate
+</h3>
+
+<p>
+BIM-oriented workflows can improve coordination
+between different project disciplines.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="step reveal">
+
+<div class="step-number">
+05
+</div>
+
+<div class="step-content">
+
+<h3>
+Plan
+</h3>
+
+<p>
+The project moves toward a more detailed
+planning and implementation stage.
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="small-title">
+Our Approach
+</div>
+
+<h2>
+Technology Across the Project Journey
+</h2>
+
+<p>
+Our digital approach focuses on the areas that
+matter most when developing a project.
+</p>
+
+</div>
+
+
+<div class="stats">
+
+
+<div class="stat">
+
+<div class="stat-icon">
+🤖
+</div>
+
+<h3>
+AI
+</h3>
+
+<p>
+Concept Exploration
+</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+🏗️
+</div>
+
+<h3>
+BIM
+</h3>
+
+<p>
+Digital Coordination
+</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+🎨
+</div>
+
+<h3>
+3D
+</h3>
+
+<p>
+Design Visualization
+</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+🥽
+</div>
+
+<h3>
+VR
+</h3>
+
+<p>
+Immersive Review
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CUSTOMER SEGMENTS
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="small-title">
+Who We Serve
+</div>
+
+<h2>
+Designed Around Different Client Needs
+</h2>
+
+<p>
+Whether you're building a home, developing property
+or planning a commercial space, the process starts
+with understanding your goals.
+</p>
+
+</div>
+
+
+<div class="segment-grid">
+
+
+<div
+class="segment"
+style="
+background-image:url(
+'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80'
+);
+">
+
+<div class="segment-content">
+
+<h3>
+Homeowners
+</h3>
+
+<p>
+Create and visualize a future home
+with greater clarity.
+</p>
+
+</div>
+
+</div>
+
+
+<div
+class="segment"
+style="
+background-image:url(
+'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80'
+);
+">
+
+<div class="segment-content">
+
+<h3>
+Property Developers
+</h3>
+
+<p>
+Explore development ideas and
+communicate projects digitally.
+</p>
+
+</div>
+
+</div>
+
+
+<div
+class="segment"
+style="
+background-image:url(
+'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80'
+);
+">
+
+<div class="segment-content">
+
+<h3>
+Construction Teams
+</h3>
+
+<p>
+Improve project coordination with
+digital information and models.
+</p>
+
+</div>
+
+</div>
+
+
+<div
+class="segment"
+style="
+background-image:url(
+'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80'
+);
+">
+
+<div class="segment-content">
+
+<h3>
+Businesses
+</h3>
+
+<p>
+Develop professional spaces aligned
+with your business goals.
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TESTIMONIALS
+===================================================== -->
+
+<section class="testimonials">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="small-title">
+Client Experience
+</div>
+
+<h2>
+What the Experience Can Feel Like
+</h2>
+
+</div>
+
+
+<div class="testimonial-grid">
+
+
+<div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"Being able to understand the design visually
+made the project conversation much easier."
+</p>
+
+<div class="client">
+— Residential Client
+</div>
+
+</div>
+
+
+<div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"The digital workflow gave our team a clearer
+way to discuss design and project requirements."
+</p>
+
+<div class="client">
+— Property Developer
+</div>
+
+</div>
+
+
+<div class="testimonial">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"The 3D visualization helped us understand the
+space before making important decisions."
+</p>
+
+<div class="client">
+— Commercial Client
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+<section
+id="faq">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="small-title">
+FAQ
+</div>
+
+<h2>
+Frequently Asked Questions
+</h2>
+
+<p>
+A few answers to common questions about
+our digital architecture approach.
+</p>
+
+</div>
+
+
+<div class="faq-list">
+
+
+<div class="faq">
+
+<button
+class="faq-question"
+onclick="toggleFAQ(this)">
+
+<span>
+What services does RakuunArch provide?
+</span>
+
+<span>
++
+</span>
+
+</button>
+
+<div class="faq-answer">
+
+RakuunArch focuses on architecture-related
+digital services including AI-assisted concept
+development, BIM modeling, 3D visualization,
+VR visualization and digital project planning.
+
+</div>
+
+</div>
+
+
+<div class="faq">
+
+<button
+class="faq-question"
+onclick="toggleFAQ(this)">
+
+<span>
+Can you help design a residential house?
+</span>
+
+<span>
++
+</span>
+
+</button>
+
+<div class="faq-answer">
+
+Yes. Residential projects can be discussed
+through our consultation process. Share your
+site, requirements, approximate area, budget
+direction and preferred design style.
+
+</div>
+
+</div>
+
+
+<div class="faq">
+
+<button
+class="faq-question"
+onclick="toggleFAQ(this)">
+
+<span>
+Is the cost calculator a final quotation?
+</span>
+
+<span>
++
+</span>
+
+</button>
+
+<div class="faq-answer">
+
+No. The calculator provides a preliminary
+planning estimate only. Actual costs depend
+on many factors including location, design,
+materials, structure, specifications and scope.
+
+</div>
+
+</div>
+
+
+<div class="faq">
+
+<button
+class="faq-question"
+onclick="toggleFAQ(this)">
+
+<span>
+Do you provide 3D visualization?
+</span>
+
+<span>
++
+</span>
+
+</button>
+
+<div class="faq-answer">
+
+3D visualization can be included as part of
+the digital design and presentation process,
+depending on project requirements.
+
+</div>
+
+</div>
+
+
+<div class="faq">
+
+<button
+class="faq-question"
+onclick="toggleFAQ(this)">
+
+<span>
+How do I start a project?
+</span>
+
+<span>
++
+</span>
+
+</button>
+
+<div class="faq-answer">
+
+Use the contact form below or contact RakuunArch
+through WhatsApp. Provide your project type,
+location, approximate area and requirements so
+the team can understand your project.
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="lead-section">
+
+<div class="container">
+
+<h2>
+Have a Building Idea?
+</h2>
+
+<p>
+Let's turn your idea into a clearer digital
+architecture concept. Start with a conversation
+and tell us what you're planning.
+</p>
+
+
+<div class="lead-buttons">
+
+<a
+href="#contact"
+class="btn btn-primary">
+
+Start a Consultation →
+
+</a>
+
+
+<a
+href="#estimator"
+class="btn btn-secondary">
+
+Estimate Project Cost
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section
+id="contact">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="small-title">
+Start Something New
+</div>
+
+<h2>
+Let's Discuss Your Project
+</h2>
+
+<p>
+Tell us what you're planning and we'll help
+you understand the next step.
+</p>
+
+</div>
+
+
+<div class="contact-grid">
+
+
+<div class="contact-info">
+
+<h2>
+Let's Talk Architecture.
+</h2>
+
+<p>
+Whether you're planning a home, office,
+commercial building or development project,
+RakuunArch can help you explore it digitally.
+</p>
+
+
+<div class="contact-detail">
+
+<strong>
+📧 Email
+</strong>
+
+<a
+href="mailto:your-email@example.com">
+
+your-email@example.com
+
+</a>
+
+</div>
+
+
+<div class="contact-detail">
+
+<strong>
+📱 Phone
+</strong>
+
+<a
+href="tel:+8801XXXXXXXXX">
+
++880 1XXX-XXXXXX
+
+</a>
+
+</div>
+
+
+<div class="contact-detail">
+
+<strong>
+💬 WhatsApp
+</strong>
+
+<a
+href="https://wa.me/8801XXXXXXXXX"
+target="_blank"
+rel="noopener">
+
+Chat on WhatsApp
+
+</a>
+
+</div>
+
+
+<div class="contact-detail">
+
+<strong>
+📍 Office
+</strong>
+
+<span>
+Dhaka, Bangladesh
+</span>
+
+</div>
+
+
+<div class="contact-detail">
+
+<strong>
+🕘 Business Hours
+</strong>
+
+<span>
+Saturday – Thursday | 9:00 AM – 6:00 PM
+</span>
+
+</div>
+
+
+</div>
+
+
+
+<form
+class="contact-form"
+onsubmit="submitContact(event)">
+
+
+<div class="form-grid">
+
+
+<div class="form-group">
+
+<label>
+Name *
+</label>
+
+<input
+type="text"
+id="contactName"
+required
+placeholder="Your full name">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Phone *
+</label>
+
+<input
+type="tel"
+id="contactPhone"
+required
+placeholder="+880 1XXX-XXXXXX">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Email *
+</label>
+
+<input
+type="email"
+id="contactEmail"
+required
+placeholder="you@example.com">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Project Type *
+</label>
+
+<select
+id="contactProject"
+required>
+
+<option value="">
+Select project type
+</option>
+
+<option>
+Residential House
+</option>
+
+<option>
+Apartment
+</option>
+
+<option>
+Commercial Building
+</option>
+
+<option>
+Office
+</option>
+
+<option>
+Real Estate Development
+</option>
+
+<option>
+Renovation
+</option>
+
+<option>
+Other
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Approximate Area
+</label>
+
+<input
+type="text"
+id="contactArea"
+placeholder="Example: 2,500 sq ft">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Project Location
+</label>
+
+<input
+type="text"
+id="contactLocation"
+placeholder="Dhaka, Bangladesh">
+
+</div>
+
+
+<div class="form-group full">
+
+<label>
+Tell Us About Your Project *
+</label>
+
+<textarea
+id="contactMessage"
+rows="6"
+required
+placeholder="Describe your project, requirements, timeline and anything else you'd like us to know."></textarea>
+
+</div>
+
+
+</div>
+
+
+<button
+class="submit-btn">
+
+Send Project Request
+
+</button>
+
+
+<p
+style="
+text-align:center;
+font-size:11px;
+color:#7a8795;
+margin-top:10px;
+">
+
+Your email app or WhatsApp will open
+to send the request.
+
+</p>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NEWSLETTER
+===================================================== -->
+
+<section class="newsletter">
+
+<div class="container newsletter-content">
+
+
+<div>
+
+<h2>
+Stay Ahead of Digital Architecture
+</h2>
+
+<p>
+Get occasional updates about architecture,
+technology and digital design.
+
+</p>
+
+</div>
+
+
+<form
+class="newsletter-form"
+onsubmit="subscribe(event)">
+
+<input
+type="email"
+required
+placeholder="Your email address">
+
+<button>
+Subscribe
+</button>
+
+</form>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<div class="container">
+
+
+<div class="footer-grid">
+
+
+<div class="footer-brand">
+
+<div class="logo">
+Rakuun<span>Arch</span>
+</div>
+
+<p>
+AI-Powered Digital Architecture.
+
+Design smarter. Build better.
+
+</p>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>
+Company
+</h4>
+
+<a href="#about">
+About
+</a>
+
+<a href="#projects">
+Projects
+</a>
+
+<a href="#workflow">
+Process
+</a>
+
+<a href="#contact">
+Contact
+</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>
+Services
+</h4>
+
+<a href="#services">
+AI Design
+</a>
+
+<a href="#services">
+BIM Modeling
+</a>
+
+<a href="#services">
+3D Visualization
+</a>
+
+<a href="#services">
+VR Visualization
+</a>
+
+<a href="#services">
+Project Planning
+</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>
+Connect
+</h4>
+
+<a
+href="https://facebook.com/"
+target="_blank"
+rel="noopener">
+
+Facebook
+
+</a>
+
+<a
+href="https://instagram.com/"
+target="_blank"
+rel="noopener">
+
+Instagram
+
+</a>
+
+<a
+href="https://linkedin.com/"
+target="_blank"
+rel="noopener">
+
+LinkedIn
+
+</a>
+
+<a
+href="https://wa.me/8801XXXXXXXXX"
+target="_blank"
+rel="noopener">
+
+WhatsApp
+
+</a>
+
+</div>
+
+
+</div>
+
+
+<div class="footer-bottom">
+
+© <span id="year"></span>
+RakuunArch.
+
+All Rights Reserved.
+
+</div>
+
+
+</div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     WHATSAPP BUTTON
+===================================================== -->
+
+<a
+class="whatsapp"
+href="https://wa.me/8801XXXXXXXXX?text=Hello%20RakuunArch%2C%20I%20would%20like%20to%20discuss%20a%20project."
+target="_blank"
+rel="noopener"
+aria-label="Contact RakuunArch on WhatsApp">
+
+💬
+
+</a>
+
+
+
+<!-- =====================================================
+     CHATBOT
+===================================================== -->
+
+<div
+class="chat-window"
+id="chatWindow">
+
+
+<div class="chat-header">
+
+<div>
+
+<strong>
+RakuunArch AI Assistant
+</strong>
+
+<br>
+
+<small>
+Online • Demo Assistant
+</small>
+
+</div>
+
+
+<button
+class="chat-close"
+onclick="toggleChat()">
+
+×
+
+</button>
+
+</div>
+
+
+<div
+class="chat-messages"
+id="chatMessages">
+
+
+<div class="message bot">
+
+Hi! 👋 I'm the RakuunArch assistant.
+
+I can help you with:
+
+<br><br>
+
+• Architecture services<br>
+• Project cost<br>
+• BIM & 3D<br>
+• AI design<br>
+• VR visualization<br>
+• Project consultation
+
+<br><br>
+
+What would you like to know?
+
+</div>
+
+
+</div>
+
+
+<div class="chat-input">
+
+<input
+type="text"
+id="chatInput"
+placeholder="Ask something..."
+onkeypress="handleChatKey(event)">
+
+
+<button
+onclick="sendMessage()">
+
+➤
+
+</button>
+
+</div>
+
+</div>
+
+
+<button
+class="chat-button"
+onclick="toggleChat()"
+aria-label="Open AI assistant">
+
+💬
+
+</button>
+
+
+
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
+
+<button
+class="back-top"
+id="backTop"
+onclick="window.scrollTo({top:0,behavior:'smooth'})"
+aria-label="Back to top">
+
+↑
+
+</button>
+
+
+
+<!-- =====================================================
+     NOTIFICATION
+===================================================== -->
+
+<div
+class="notification"
+id="notification">
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =========================================================
+   YEAR
+========================================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+window.addEventListener("scroll", function() {
+
+    const navbar =
+        document.getElementById("navbar");
+
+    const backTop =
+        document.getElementById("backTop");
+
+
+    if (window.scrollY > 50) {
+
+        navbar.classList.add("scrolled");
+
+    } else {
+
+        navbar.classList.remove("scrolled");
+
+    }
+
+
+    if (window.scrollY > 500) {
+
+        backTop.classList.add("show");
+
+    } else {
+
+        backTop.classList.remove("show");
+
+    }
+
+});
+
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+function toggleMenu() {
+
+    document
+        .getElementById("navLinks")
+        .classList.toggle("active");
+
+}
+
+
+document
+    .querySelectorAll(".nav-links a")
+    .forEach(function(link) {
+
+        link.addEventListener(
+            "click",
+            function() {
+
+                document
+                    .getElementById("navLinks")
+                    .classList.remove("active");
+
+            }
+        );
+
+    });
+
+
+
+/* =========================================================
+   AI TOOL
+========================================================= */
+
+function openAITool() {
+
+    const tool =
+        document.getElementById("aiTool");
+
+    tool.classList.add("active");
+
+    tool.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+function generateConcept() {
+
+    const type =
+        document.getElementById(
+            "buildingType"
+        ).value;
+
+    const floors =
+        document.getElementById(
+            "floors"
+        ).value;
+
+    const area =
+        document.getElementById(
+            "buildingArea"
+        ).value;
+
+    const rooms =
+        document.getElementById(
+            "rooms"
+        ).value;
+
+    const style =
+        document.getElementById(
+            "style"
+        ).value;
+
+    const requirement =
+        document.getElementById(
+            "requirement"
+        ).value;
+
+
+    if (!floors || !area) {
+
+        showNotification(
+            "Please enter the number of floors and area."
+        );
+
+        return;
+
+    }
+
+
+    const result =
+        document.getElementById(
+            "aiResult"
+        );
+
+    const loading =
+        document.getElementById(
+            "loading"
+        );
+
+    const concept =
+        document.getElementById(
+            "conceptResult"
+        );
+
+
+    result.style.display = "block";
+
+    loading.style.display = "block";
+
+    concept.innerHTML = "";
+
+
+    setTimeout(function() {
+
+        loading.style.display = "none";
+
+
+        concept.innerHTML = `
+
+            <h3 style="
+                color:#55dcff;
+                margin-bottom:12px;
+            ">
+                ✨ Concept Direction Generated
+            </h3>
+
+            <p style="
+                color:#c8d4df;
+                margin-bottom:18px;
+            ">
+
+                Based on your requirements,
+                RakuunArch recommends a
+
+                <strong>${escapeHTML(style)}</strong>
+
+                ${escapeHTML(type)}
+
+                concept with approximately
+
+                <strong>${escapeHTML(area)} sq ft</strong>
+
+                across
+
+                <strong>${escapeHTML(floors)} floors</strong>.
+
+            </p>
+
+
+            <div style="
+                background:#16283a;
+                padding:20px;
+                border-radius:10px;
+                margin-bottom:18px;
+            ">
+
+                <strong>
+                    Suggested Design Direction
+                </strong>
+
+                <p style="
+                    color:#aebccc;
+                    margin-top:10px;
+                    line-height:1.8;
+                ">
+
+                    • Efficient spatial planning<br>
+
+                    • Natural daylight strategy<br>
+
+                    • Practical circulation<br>
+
+                    • Modern architectural language<br>
+
+                    • BIM-ready planning approach<br>
+
+                    • ${escapeHTML(
+                        rooms ||
+                        "Flexible room planning"
+                    )}<br>
+
+                    • ${escapeHTML(
+                        requirement ||
+                        "Customized project requirements"
+                    )}
+
+                </p>
+
+            </div>
+
+
+            <p style="
+                color:#aebccc;
+                font-size:12px;
+            ">
+
+                This is an interactive concept prototype,
+                not a construction-ready architectural design.
+                Final design decisions require professional
+                architectural, structural and site analysis.
+
+            </p>
+
+
+            <a
+                href="#contact"
+                class="btn btn-primary"
+                style="
+                    margin-top:18px;
+                ">
+
+                Discuss This Concept →
+
+            </a>
+
+        `;
+
+    }, 1500);
+
+}
+
+
+
+/* =========================================================
+   COST ESTIMATOR
+========================================================= */
+
+function calculateEstimate() {
+
+    const area =
+        Number(
+            document.getElementById(
+                "area"
+            ).value
+        );
+
+
+    const rate =
+        Number(
+            document.getElementById(
+                "projectType"
+            ).value
+        );
+
+
+    if (!area || area <= 0) {
+
+        showNotification(
+            "Please enter a valid project area."
+        );
+
+        return;
+
+    }
+
+
+    const estimate =
+        area * rate;
+
+
+    document.getElementById(
+        "estimateValue"
+    ).textContent =
+
+        "৳" +
+        estimate.toLocaleString(
+            "en-BD"
+        );
+
+
+    document.getElementById(
+        "estimateResult"
+    ).style.display = "block";
+
+}
+
+
+
+/* =========================================================
+   PROJECT FILTER
+========================================================= */
+
+function filterProjects(
+    category,
+    button
+) {
+
+    const projects =
+        document.querySelectorAll(
+            ".project"
+        );
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".filter-btn"
+        );
+
+
+    buttons.forEach(function(btn) {
+
+        btn.classList.remove(
+            "active"
+        );
+
+    });
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    projects.forEach(function(project) {
+
+        if (
+            category === "all" ||
+            project.classList.contains(
+                category
+            )
+        ) {
+
+            project.style.display =
+                "block";
+
+        } else {
+
+            project.style.display =
+                "none";
+
+        }
+
+    });
+
+}
+
+
+
+/* =========================================================
+   CONTACT FORM
+========================================================= */
+
+function submitContact(event) {
+
+    event.preventDefault();
+
+
+    const name =
+        document.getElementById(
+            "contactName"
+        ).value;
+
+    const phone =
+        document.getElementById(
+            "contactPhone"
+        ).value;
+
+    const email =
+        document.getElementById(
+            "contactEmail"
+        ).value;
+
+    const project =
+        document.getElementById(
+            "contactProject"
+        ).value;
+
+    const area =
+        document.getElementById(
+            "contactArea"
+        ).value;
+
+    const location =
+        document.getElementById(
+            "contactLocation"
+        ).value;
+
+    const message =
+        document.getElementById(
+            "contactMessage"
+        ).value;
+
+
+    const emailSubject =
+        encodeURIComponent(
+            "New RakuunArch Project Inquiry"
+        );
+
+
+    const emailBody =
+        encodeURIComponent(
+
+            "Name: " + name +
+            "\nPhone: " + phone +
+            "\nEmail: " + email +
+            "\nProject Type: " + project +
+            "\nArea: " + area +
+            "\nLocation: " + location +
+            "\n\nProject Details:\n" +
+            message
+
+        );
+
+
+    const mailto =
+        "mailto:your-email@example.com" +
+        "?subject=" +
+        emailSubject +
+        "&body=" +
+        emailBody;
+
+
+    window.location.href =
+        mailto;
+
+
+    showNotification(
+        "Your email app is opening with your project request."
+    );
+
+}
+
+
+
+/* =========================================================
+   NEWSLETTER
+========================================================= */
+
+function subscribe(event) {
+
+    event.preventDefault();
+
+
+    showNotification(
+        "Thank you! You're subscribed to RakuunArch updates."
+    );
+
+
+    event.target.reset();
+
+}
+
+
+
+/* =========================================================
+   CHATBOT
+========================================================= */
+
+function toggleChat() {
+
+    document
+        .getElementById(
+            "chatWindow"
+        )
+        .classList.toggle(
+            "open"
+        );
+
+}
+
+
+function handleChatKey(event) {
+
+    if (
+        event.key === "Enter"
+    ) {
+
+        sendMessage();
+
+    }
+
+}
+
+
+function sendMessage() {
+
+    const input =
+        document.getElementById(
+            "chatInput"
+        );
+
+
+    const text =
+        input.value.trim();
+
+
+    if (!text) return;
+
+
+    addMessage(
+        escapeHTML(text),
+        "user"
+    );
+
+
+    input.value = "";
+
+
+    setTimeout(function() {
+
+        const response =
+            getBotResponse(
+                text
+            );
+
+
+        addMessage(
+            response,
+            "bot"
+        );
+
+    }, 500);
+
+}
+
+
+function addMessage(
+    text,
+    type
+) {
+
+    const messages =
+        document.getElementById(
+            "chatMessages"
+        );
+
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+
+    message.className =
+        "message " + type;
+
+
+    message.innerHTML =
+        text;
+
+
+    messages.appendChild(
+        message
+    );
+
+
+    messages.scrollTop =
+        messages.scrollHeight;
+
+}
+
+
+function getBotResponse(
+    question
+) {
+
+    const q =
+        question.toLowerCase();
+
+
+    if (
+        q.includes("cost") ||
+        q.includes("price") ||
+        q.includes("budget")
+    ) {
+
+        return `
+            Architecture project costs depend on
+            project type, size, location, materials
+            and scope.
+
+            <br><br>
+
+            Try our
+
+            <a href="#estimator"
+            style="
+                color:#0789b1;
+                font-weight:bold;
+            ">
+
+            Project Cost Estimator →
+
+            </a>
+        `;
+
+    }
+
+
+    if (
+        q.includes("house") ||
+        q.includes("home")
+    ) {
+
+        return `
+            Yes. RakuunArch can discuss residential
+            projects including concept development,
+            3D visualization, BIM and digital planning.
+
+            <br><br>
+
+            <a href="#contact"
+            style="
+                color:#0789b1;
+                font-weight:bold;
+            ">
+
+            Start a Consultation →
+
+            </a>
+        `;
+
+    }
+
+
+    if (
+        q.includes("bim")
+    ) {
+
+        return `
+            BIM means Building Information Modeling.
+            It creates a digital representation of
+            a building and can improve coordination
+            between project disciplines.
+        `;
+
+    }
+
+
+    if (
+        q.includes("3d") ||
+        q.includes("model")
+    ) {
+
+        return `
+            3D visualization helps clients understand
+            architectural spaces, materials, proportions
+            and design intent before construction.
+        `;
+
+    }
+
+
+    if (
+        q.includes("vr") ||
+        q.includes("virtual")
+    ) {
+
+        return `
+            VR visualization can allow clients to
+            experience a proposed space digitally
+            before construction.
+        `;
+
+    }
+
+
+    if (
+        q.includes("quote") ||
+        q.includes("quotation")
+    ) {
+
+        return `
+            To request a quotation, send us your
+            project type, approximate area, location
+            and requirements.
+
+            <br><br>
+
+            <a href="#contact"
+            style="
+                color:#0789b1;
+                font-weight:bold;
+            ">
+
+            Request a Quote →
+
+            </a>
+        `;
+
+    }
+
+
+    return `
+        I can help you understand:
+
+        <br><br>
+
+        • Architecture services<br>
+        • Project costs<br>
+        • BIM<br>
+        • 3D visualization<br>
+        • VR<br>
+        • AI-assisted design<br>
+        • Project consultation
+
+        <br><br>
+
+        What would you like to know?
+    `;
+
+}
+
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+function toggleFAQ(button) {
+
+    const faq =
+        button.parentElement;
+
+
+    const wasOpen =
+        faq.classList.contains(
+            "open"
+        );
+
+
+    document
+        .querySelectorAll(".faq")
+        .forEach(function(item) {
+
+            item.classList.remove(
+                "open"
+            );
+
+            const icon =
+                item.querySelector(
+                    ".faq-question span:last-child"
+                );
+
+            if (icon) {
+                icon.textContent = "+";
+            }
+
+        });
+
+
+    if (!wasOpen) {
+
+        faq.classList.add(
+            "open"
+        );
+
+
+        const icon =
+            button.querySelector(
+                "span:last-child"
+            );
+
+        icon.textContent = "−";
+
+    }
+
+}
+
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+function showNotification(
+    message
+) {
+
+    const notification =
+        document.getElementById(
+            "notification"
+        );
+
+
+    notification.textContent =
+        message;
+
+
+    notification.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        window.notificationTimer
+    );
+
+
+    window.notificationTimer =
+        setTimeout(function() {
+
+            notification.classList.remove(
+                "show"
+            );
+
+        }, 4000);
+
+}
+
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const observer =
+    new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(
+                function(entry) {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target
+                            .classList
+                            .add(
+                                "visible"
+                            );
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold: .12
+        }
+
+    );
+
+
+document
+    .querySelectorAll(
+        ".reveal"
+    )
+    .forEach(
+        function(element) {
+
+            observer.observe(
+                element
+            );
+
+        }
+    );
+
+
+
+/* =========================================================
+   HTML ESCAPE
+========================================================= */
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
